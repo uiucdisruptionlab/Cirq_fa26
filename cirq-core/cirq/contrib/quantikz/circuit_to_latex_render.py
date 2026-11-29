@@ -133,6 +133,8 @@ def render_circuit(
             in the output. Passed to `CircuitToQuantikz`.
         float_precision_exps: An integer specifying the number of decimal
             places for formatting floating-point exponents. Passed to `CircuitToQuantikz`.
+        float_precision_angles: An integer of at least 1 specifying the number
+            of digits for formatting floating-point angles. Passed to `CircuitToQuantikz`.
         qubit_order: The order of the qubit lines in the rendered diagram.
         **kwargs: Additional keyword arguments passed directly to the
             `CircuitToQuantikz` constructor. Refer to `CircuitToQuantikz` for

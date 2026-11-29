@@ -62,6 +62,7 @@ Example:
 from __future__ import annotations
 
 import math
+import numbers
 import warnings
 from typing import Any
 
@@ -195,13 +196,13 @@ class CircuitToQuantikz:
             in the output.
         float_precision_exps: An integer specifying the number of decimal
             places for formatting floating-point exponents.
-        float_precision_angles: An integer specifying the number of decimal
-            places for formatting floating-point angles. (Note: Not fully
-            implemented in current version for all angle types).
+        float_precision_angles: An integer of at least 1 specifying the number
+            of digits for formatting floating-point angles.
         qubit_order:  Determines how qubits are ordered in the diagram.
 
     Raises:
-        ValueError: If the input `circuit` is empty or contains no qubits.
+        ValueError: If the input `circuit` is empty or contains no qubits, or
+            if `float_precision_angles` is not an integer of at least 1.
     """
 
     def __init__(
@@ -242,6 +243,14 @@ class CircuitToQuantikz:
         self.key_to_index = self._map_keys_to_indices()
         self.num_qubits = len(self.sorted_qubits)
         self.float_precision_exps = float_precision_exps
+        if (
+            not isinstance(float_precision_angles, numbers.Integral)
+            or isinstance(float_precision_angles, bool)
+            or float_precision_angles < 1
+        ):
+            raise ValueError(
+                "Number of digits for angles must be an integer that is at least 1."
+            )
         self.float_precision_angles = float_precision_angles
 
     def _map_qubits_to_indices(self) -> dict[ops.Qid, int]:
